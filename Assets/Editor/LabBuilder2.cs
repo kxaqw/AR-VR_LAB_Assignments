@@ -61,6 +61,17 @@ public static partial class LabBuilder
         floor.AddComponent<TeleportationArea>();                       // Task 1.2
         Prim(PrimitiveType.Cube, "Pillar_1", new Vector3(3, 1, 6), new Vector3(0.5f, 2, 0.5f), Mat("Wall", new Color(0.7f, 0.66f, 0.6f)));
         Prim(PrimitiveType.Cube, "Pillar_2", new Vector3(-3, 1, 9), new Vector3(0.5f, 2, 0.5f), Mat("Wall", new Color(0.7f, 0.66f, 0.6f)));
+        // course dressing: path markers, blocks and a raised platform to move towards
+        var cols = new[] { Mat("Blue", new Color(0.15f, 0.45f, 0.95f)), Mat("Orange", new Color(1f, 0.5f, 0.1f)), Mat("Green", new Color(0.2f, 0.75f, 0.45f)) };
+        for (int i = 0; i < 6; i++)
+        {
+            Prim(PrimitiveType.Cylinder, $"PathMarker_L{i}", new Vector3(-1.3f, 0.3f, 3 + i * 2.2f), new Vector3(0.2f, 0.3f, 0.2f), cols[i % 3]);
+            Prim(PrimitiveType.Cylinder, $"PathMarker_R{i}", new Vector3(1.3f, 0.3f, 3 + i * 2.2f), new Vector3(0.2f, 0.3f, 0.2f), cols[(i + 1) % 3]);
+        }
+        Prim(PrimitiveType.Cube, "Platform", new Vector3(0, 0.25f, 16), new Vector3(4, 0.5f, 3), Mat("Ramp", new Color(0.55f, 0.6f, 0.68f)));
+        Prim(PrimitiveType.Cube, "Block_A", new Vector3(-4.5f, 0.6f, 7), new Vector3(1.2f, 1.2f, 1.2f), cols[1]);
+        Prim(PrimitiveType.Cube, "Block_B", new Vector3(4.5f, 0.4f, 4), new Vector3(0.8f, 0.8f, 0.8f), cols[0]);
+        Prim(PrimitiveType.Cube, "Pedestal", new Vector3(0.6f, 0.4f, 1.6f), new Vector3(0.5f, 0.8f, 0.5f), Mat("Wall", new Color(0.7f, 0.66f, 0.6f)));
         // Task 1.3 / 2.1 - make sure the providers exist (the Starter Assets rig already ships them)
         var loco = FindDeep(rig.transform, "Locomotion") ?? rig.transform;
         if (!rig.GetComponentInChildren<TeleportationProvider>(true)) loco.gameObject.AddComponent<TeleportationProvider>();
@@ -93,7 +104,7 @@ public static partial class LabBuilder
         v.trackedOrigin = rig.transform; v.vignetteGroup = group;
 
         // Task 4 - physics crate
-        var crate = Prim(PrimitiveType.Cube, "TestCrate", new Vector3(0.4f, 0.2f, 1.2f), Vector3.one * 0.4f, Mat("Crate", new Color(0.75f, 0.5f, 0.25f)));
+        var crate = Prim(PrimitiveType.Cube, "TestCrate", new Vector3(0.6f, 1.0f, 1.6f), Vector3.one * 0.4f, Mat("Crate", new Color(0.75f, 0.5f, 0.25f)));
         crate.AddComponent<Rigidbody>().mass = 2f;
         crate.AddComponent<XRGrabInteractable>();
         SaveScene(s, "Lab6_VRLocomotion");

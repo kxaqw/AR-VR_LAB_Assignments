@@ -1,10 +1,10 @@
 using UnityEngine;
 
-// Desktop-capture helper: hides the controller/hand models of the XR rig (the rays stay visible),
-// so screenshots show the scene rather than the simulator's controller meshes.
+// Desktop-capture helper: hides the controller models and rays of the XR rig and the
+// XR Interaction Simulator's on-screen panel, so screenshots show only the scene.
 public class HideControllerModels : MonoBehaviour
 {
-    public bool hideRays = false;
+    public bool hideRays = true;
 
     void LateUpdate()
     {
@@ -13,5 +13,7 @@ public class HideControllerModels : MonoBehaviour
             if (r is LineRenderer && !hideRays) continue;
             if (r.enabled) r.enabled = false;
         }
+        var sim = GameObject.Find("XR Interaction Simulator");
+        if (sim) foreach (var c in sim.GetComponentsInChildren<Canvas>(true)) if (c.enabled) c.enabled = false;
     }
 }
