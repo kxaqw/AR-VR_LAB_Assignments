@@ -1,0 +1,4 @@
+Object,Mass_kg,Displacement_m,PlayerSpeedDuringContact_mps
+Crate_Light,1,1.36,4.76
+Crate_Medium,5,1.64,4.79
+Crate_Heavy,20,1.71,4.82

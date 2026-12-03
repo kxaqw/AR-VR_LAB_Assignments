@@ -1,0 +1,39 @@
+using UnityEngine;
+using UnityEngine.InputSystem;   // this project uses the Input System only
+
+// Week 12: lets the facilitator mark task start/complete and struggles from the keyboard
+// without touching the project's own scripts.  F5 = start current task, F6 = complete it,
+// F7 = struggle note. Extension: logs an automatic "Struggle" when the player stays inside a
+// 0.5 m radius for more than 10 s while a task is running.
+public class PlaytestFacilitatorKeys : MonoBehaviour
+{
+    public InteractionLogger logger;
+    public string[] tasks =
+    {
+        "T1 Leave the welcome menu and reach the studio",
+        "T2 Play three piano notes",
+        "T3 Open Course Studio and turn the vignette off",
+        "T4 Walk through the door to the Piano Academy",
+    };
+    public float idleRadius = 0.5f, idleSeconds = 10f;
+    int current = 0; bool running; Vector3 anchor; float anchorTime; bool flagged;
+
+    void Update()
+    {
+        if (!logger) return;
+        if ((Keyboard.current != null && Keyboard.current.f5Key.wasPressedThisFrame) && current < tasks.Length && !running) { logger.LogTaskStart(tasks[current]); running = true; ResetIdle(); }
+        if ((Keyboard.current != null && Keyboard.current.f6Key.wasPressedThisFrame) && running) { logger.LogTaskComplete(tasks[current]); running = false; current++; }
+        if ((Keyboard.current != null && Keyboard.current.f7Key.wasPressedThisFrame)) logger.LogStruggle("facilitator note during " + (current < tasks.Length ? tasks[current] : "end"));
+        var cam = Camera.main;
+        if (running && cam)
+        {
+            if (Vector3.Distance(cam.transform.position, anchor) > idleRadius) ResetIdle();
+            else if (!flagged && Time.time - anchorTime > idleSeconds) { logger.LogStruggle($"auto: no movement > {idleSeconds:F0}s in {tasks[current]}"); flagged = true; }
+        }
+    }
+
+    void ResetIdle() { var cam = Camera.main; anchor = cam ? cam.transform.position : Vector3.zero; anchorTime = Time.time; flagged = false; }
+
+    public void StartTask() { if (current < tasks.Length && !running) { logger.LogTaskStart(tasks[current]); running = true; ResetIdle(); } }
+    public void CompleteTask() { if (running) { logger.LogTaskComplete(tasks[current]); running = false; current++; } }
+}

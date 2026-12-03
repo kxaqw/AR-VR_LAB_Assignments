@@ -1,0 +1,4 @@
+Timestamp,ElapsedSec,EventType,Detail
+20:51:49,68.8,TaskStart,T1 Leave the welcome menu and reach the studio
+20:51:51,70.9,Struggle,facilitator note during T1 Leave the welcome menu and reach the studio
+20:51:53,73.0,TaskComplete,T1 Leave the welcome menu and reach the studio

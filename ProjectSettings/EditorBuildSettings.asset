@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/SampleScene.unity
+    guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab1_Scene.unity
+    guid: c9c72cdf704a343d2bee495cdd31f8f6
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab2_Transform.unity
+    guid: 492bbc4fc21454b74b48fe11c901fd24
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab3_StereoLayers.unity
+    guid: db98b39c973994c559bce38ce7d86410
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab2_AssetPipeline.unity
+    guid: 98636ba2eb0fc46618b89fbe097357ab
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab3_Vection.unity
+    guid: 954146d839e1f4d578cb97ec06d894ad
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab4_Lifecycle.unity
+    guid: cd0ec65bcd7d14f12b21220b412c6bc4
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab4_Grab.unity
+    guid: 74d14d626de6749b9903f6f7e681db03
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab5_Interaction.unity
+    guid: d8266547351cb495fa4676427a19fdd0
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab5_Menu.unity
+    guid: f5ab49086555a47f997f26c3ddaf4538
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab6_ThirdPerson.unity
+    guid: 8d756c99dbf3841cbbb581b9969bf7b5
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab6_VRLocomotion.unity
+    guid: c4948b2855a3b4d7bb9d86908d9dc3ba
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab7_Tracking.unity
+    guid: 38d7e3dbf05f34a459416b21d863d730
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab7_Anchors.unity
+    guid: ab906a4d12557480ba28f3217055c7dc
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab9_Performance.unity
+    guid: 5beb30fc7ec414d889d14d30c0e3f391
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab9_AudioHaptics.unity
+    guid: 5b9f6029fbc374e4997a6aaa3d771e2d
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab10_Passthrough.unity
+    guid: e138b32fb2d8d458a835b7bcb34749a3
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab10_InfoTags.unity
+    guid: 09ba569b2b4d9495d8acc999a215e07f
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab11_Network.unity
+    guid: 51ac825ef5afa4dd8931abf285160a8d
+  m_configObjects:
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+    com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 677440409d55945759723a450bb673a1, type: 2}
+    com.unity.xr.openxr.settings4: {fileID: 11400000, guid: f251ebfdd043d41f1af42be8b8b416cf, type: 2}

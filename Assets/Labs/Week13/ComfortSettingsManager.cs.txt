@@ -1,0 +1,74 @@
+using UnityEngine;
+using UnityEngine.InputSystem;   // this project uses the Input System only
+using VRMusicRoom;
+
+// Week 13 Session 1 - ComfortSettingsManager adapted to VR Music Room.
+// The lab version calls Unity.XR.Oculus.Boundary, which belongs to the legacy Oculus XR plugin;
+// this project runs on OpenXR + Meta XR Core SDK, so boundary visibility goes through OVRManager's
+// boundary-visibility suppression instead (honoured on Quest only while passthrough is active).
+public class ComfortSettingsManager : MonoBehaviour
+{
+    public bool vignetteEnabled = true;
+    public bool snapTurnEnabled = true;
+    public bool boundaryVisible = true;
+    public float moveSpeed = 1.6f;
+    public bool showDebugPanel = true;    // F9 toggles the temporary debug UI
+
+    const float DefaultSpeed = 1.6f;
+    MusicRig rig;
+    MusicCourseSettings settings;
+
+    void Start()
+    {
+        vignetteEnabled = PlayerPrefs.GetInt("Comfort_Vignette", 1) == 1;
+        snapTurnEnabled = PlayerPrefs.GetInt("Comfort_SnapTurn", 1) == 1;
+        boundaryVisible = PlayerPrefs.GetInt("Comfort_Boundary", 1) == 1;
+        moveSpeed = PlayerPrefs.GetFloat("Comfort_MoveSpeed", DefaultSpeed);
+        Apply();
+        Debug.Log($"ComfortSettingsManager loaded: vignette={vignetteEnabled} snapTurn={snapTurnEnabled} boundary={boundaryVisible} moveSpeed={moveSpeed:F1}");
+    }
+
+    public void SetVignette(bool on) { vignetteEnabled = on; PlayerPrefs.SetInt("Comfort_Vignette", on ? 1 : 0); Apply(); }
+    public void SetSnapTurn(bool on) { snapTurnEnabled = on; PlayerPrefs.SetInt("Comfort_SnapTurn", on ? 1 : 0); Apply(); }
+    public void SetBoundaryVisible(bool on) { boundaryVisible = on; PlayerPrefs.SetInt("Comfort_Boundary", on ? 1 : 0); Apply(); }
+    public void SetMoveSpeed(float speed) { moveSpeed = speed; PlayerPrefs.SetFloat("Comfort_MoveSpeed", speed); Apply(); }
+
+    // Extension: Reset to Defaults
+    public void ResetToDefaults()
+    {
+        foreach (var k in new[] { "Comfort_Vignette", "Comfort_SnapTurn", "Comfort_Boundary", "Comfort_MoveSpeed" }) PlayerPrefs.DeleteKey(k);
+        vignetteEnabled = true; snapTurnEnabled = true; boundaryVisible = true; moveSpeed = DefaultSpeed;
+        Apply();
+    }
+
+    void Apply()
+    {
+        PlayerPrefs.Save();
+        if (!rig) rig = FindAnyObjectByType<MusicRig>();
+        if (!settings) settings = MusicCourseSettings.Instance;
+        if (settings) { settings.vignetteEnabled = vignetteEnabled; settings.Apply(false); }   // the project's own vignette
+        if (rig)
+        {
+            rig.vrSpeed = moveSpeed;                              // continuous-move speed (m/s)
+            rig.snapTurnAngle = snapTurnEnabled ? 45f : 15f;      // MusicRig only snap-turns: "off" = fine 15 deg steps
+        }
+        if (OVRManager.instance) OVRManager.instance.shouldBoundaryVisibilityBeSuppressed = !boundaryVisible;
+    }
+
+    void Update() { if ((Keyboard.current != null && Keyboard.current.f9Key.wasPressedThisFrame)) showDebugPanel = !showDebugPanel; }
+
+    void OnGUI()
+    {
+        if (!showDebugPanel) return;
+        GUILayout.BeginArea(new Rect(Screen.width - 260, 20, 240, 190), GUI.skin.box);
+        GUILayout.Label("Comfort settings (F9)");
+        if (GUILayout.Button("Vignette: " + (vignetteEnabled ? "ON" : "OFF"))) SetVignette(!vignetteEnabled);
+        if (GUILayout.Button("Turn: " + (snapTurnEnabled ? "Snap 45°" : "Fine 15°"))) SetSnapTurn(!snapTurnEnabled);
+        if (GUILayout.Button("Boundary: " + (boundaryVisible ? "Visible" : "Suppressed"))) SetBoundaryVisible(!boundaryVisible);
+        GUILayout.Label($"Move speed: {moveSpeed:F1} m/s");
+        float s = GUILayout.HorizontalSlider(moveSpeed, 0.5f, 3f);
+        if (!Mathf.Approximately(s, moveSpeed)) SetMoveSpeed(Mathf.Round(s * 10f) / 10f);
+        if (GUILayout.Button("Reset to defaults")) ResetToDefaults();
+        GUILayout.EndArea();
+    }
+}

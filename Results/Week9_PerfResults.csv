@@ -1,0 +1,5 @@
+Condition,Batches,SetPassCalls,DrawCalls,Triangles,Vertices,FPS
+Baseline,n/a,3,193,50400,39942,596.5
+StaticBatching (Batching Static flag only),n/a,3,193,50400,39942,613.4
+StaticBatching + Player Settings static batching ON,n/a,3,193,50400,39942,624.9
+Baked mixed lighting,n/a,4,98,26120,22579,607.7

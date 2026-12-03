@@ -1,0 +1,7 @@
+Condition,Comfort_1to5,Note,Object,Guess_m,Actual_m,AbsError_m
+Slow (Speed=0),,headset session pending,,,,
+Medium (Speed=1),,headset session pending,,,,
+Fast (Speed=2),,headset session pending,,,,
+,,,Ref_Cube1m,,2,
+,,,Ref_Human1_7m,,5,
+,,,Ref_Sphere30cm,,10,

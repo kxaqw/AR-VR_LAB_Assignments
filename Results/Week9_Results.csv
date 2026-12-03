@@ -1,0 +1,4 @@
+Condition,Satisfaction_1to5,Note
+Neither (AudioCue off + ControllerHaptics off),,headset session pending
+Audio only,,headset session pending
+Audio + haptics,,headset session pending
