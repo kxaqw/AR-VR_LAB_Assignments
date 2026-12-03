@@ -13,6 +13,12 @@ public class HideControllerModels : MonoBehaviour
             if (r is LineRenderer && !hideRays) continue;
             if (r.enabled) r.enabled = false;
         }
+        if (hideRays)
+            foreach (var mb in GetComponentsInChildren<MonoBehaviour>(true))
+            {
+                var n = mb.GetType().Name;
+                if (mb.enabled && (n.Contains("LineVisual") || n.Contains("CurveVisual") || n.Contains("Reticle"))) mb.enabled = false;
+            }
         var sim = GameObject.Find("XR Interaction Simulator");
         if (sim) foreach (var c in sim.GetComponentsInChildren<Canvas>(true)) if (c.enabled) c.enabled = false;
     }
