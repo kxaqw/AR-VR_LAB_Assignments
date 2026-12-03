@@ -37,8 +37,8 @@ public class NetworkColorSync : NetworkBehaviour
     [ServerRpc(RequireOwnership = false)]
     public void RandomizeColorServerRpc()
     {
-        syncedColor.Value = new Color(
-            Random.value, Random.value, Random.value);
+        // bright random colour so the change is easy to see in both windows
+        syncedColor.Value = Random.ColorHSV(0f, 1f, 0.75f, 1f, 0.85f, 1f);
     }
  
     void OnGUI()

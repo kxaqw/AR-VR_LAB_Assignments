@@ -39,3 +39,6 @@ mono_crash.*
 .DS_Store
 /Week6_CratePush.csv
 /Week9_PerfResults.csv
+/Builds/
+/contact*.jpg
+/Week9_PerfResults*.csv

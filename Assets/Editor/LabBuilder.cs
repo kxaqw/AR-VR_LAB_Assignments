@@ -102,6 +102,7 @@ public static partial class LabBuilder
     {
         var rig = (GameObject)PrefabUtility.InstantiatePrefab(LoadPrefab("\"XR Origin (XR Rig)\""));
         rig.transform.position = pos;
+        rig.AddComponent<HideControllerModels>();
         var sim = LoadPrefab("\"XR Interaction Simulator\"");
         if (sim) PrefabUtility.InstantiatePrefab(sim);
         if (Object.FindAnyObjectByType<XRInteractionManager>() == null)

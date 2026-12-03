@@ -20,7 +20,7 @@ Module 4-ARV-10-826 · Unity 6.6 (6000.6.6f1), URP, OpenXR + Meta XR SDK 209, XR
 | 7 | `Lab7_Tracking`, `Lab7_Anchors` | `PoseReadout`, `ThreeDofSimulator`, `TrackingLossDetector`, `SceneQuery`, `AnchorPersistence`, `SurfacePlacer` |
 | 9 | `Lab9_Performance`, `Lab9_AudioHaptics` | `PerfSampler`, `AudioCue`, `ControllerHaptics` |
 | 10 | `Lab10_Passthrough`, `Lab10_InfoTags` | `DepthOnlyOccluder.shader`, `OcclusionTestPlacer`, `EnvironmentalTagger` |
-| 11 | `Lab11_Network` | `NetworkLauncherUI`, `NetworkColorSync`, `PlayerAvatarDriver`, `PushableCrateNetwork`, `AvatarSpawner` |
+| 11 | `Lab11_ColorSync`, `Lab11_SharedRoom` | `NetworkLauncherUI`, `NetworkColorSync`, `PlayerAvatarDriver`, `PushableCrateNetwork`, `AvatarSpawner` |
 | 12–13 | done in my semester project VR-Music-Room (`Assets/VRMusicRoom/CourseLabs`) | copies in `Assets/Labs/Week12`, `Week13` |
 
 Measured data and CSV templates: `Results/`. Ratings that need a person in the headset are marked *pending*.

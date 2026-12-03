@@ -7,6 +7,8 @@ public class PushableCrateNetwork : NetworkBehaviour
  
     void OnCollisionEnter(Collision collision)
     {
+        // only react to players, and only once the crate is on the network
+        if (!IsSpawned || collision.gameObject.GetComponent<PlayerAvatarDriver>() == null) return;
         Vector3 dir = collision.transform.forward;
         RequestPushServerRpc(dir);
     }

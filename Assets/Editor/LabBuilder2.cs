@@ -325,6 +325,20 @@ public static partial class LabBuilder
         Object.DestroyImmediate(test.GetComponent<Collider>());
         var placer = new GameObject("OcclusionTestPlacer").AddComponent<OcclusionTestPlacer>();
         placer.testObject = test.transform; placer.viewer = center.transform;
+        // Editor-only desktop preview (no effect on the headset build)
+        var wallMat = new Material(Shader.Find("Universal Render Pipeline/Unlit"));
+        wallMat.SetFloat("_Surface", 1); wallMat.SetFloat("_Blend", 0);
+        wallMat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+        wallMat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.OneMinusSrcAlpha);
+        wallMat.SetFloat("_ZWrite", 0);
+        wallMat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+        wallMat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        wallMat.SetColor("_BaseColor", new Color(0.95f, 0.95f, 1f, 0.35f));
+        AssetDatabase.DeleteAsset("Assets/Labs/Week10/WallPreviewMat.mat");
+        AssetDatabase.CreateAsset(wallMat, "Assets/Labs/Week10/WallPreviewMat.mat");
+        var prev = new GameObject("PassthroughDesktopPreview").AddComponent<PassthroughDesktopPreview>();
+        prev.centerEye = center; prev.rigRoot = rig.transform; prev.occluderMaterial = occMat;
+        prev.wallPreviewMaterial = wallMat; prev.floorMaterial = Mat("Floor", new Color(0.42f, 0.45f, 0.5f));
         SaveScene(s, "Lab10_Passthrough");
     }
 

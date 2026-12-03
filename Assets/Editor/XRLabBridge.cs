@@ -122,6 +122,22 @@ public static class XRLabBridge
                 sv2.LookAt(new Vector3(a[0], a[1], a[2]), Quaternion.Euler(a[4], a[3], 0), a[5]);
                 sv2.Repaint();
                 break;
+            case "shot":    // shot <name> - capture the Game view (incl. IMGUI) to Shots/<name>.png
+                Directory.CreateDirectory("Shots");
+                ScreenCapture.CaptureScreenshot($"Shots/{arg}.png", 1);
+                break;
+            case "gameres": // gameres w h - fixed Game view resolution
+                var wh = arg.Split(' ').Select(uint.Parse).ToArray();
+                PlayModeWindow.SetCustomRenderingResolution(wh[0], wh[1], "LabShots");
+                break;
+            case "callarg": // callarg Type.Method stringArg
+                int sp2 = arg.IndexOf(' ');
+                string full = arg.Substring(0, sp2), sarg = arg.Substring(sp2 + 1);
+                int dot2 = full.LastIndexOf('.');
+                var type2 = AppDomain.CurrentDomain.GetAssemblies().Select(a2 => a2.GetType(full.Substring(0, dot2))).FirstOrDefault(t2 => t2 != null);
+                var r2 = type2.GetMethod(full.Substring(dot2 + 1), BindingFlags.Static | BindingFlags.Public | BindingFlags.NonPublic).Invoke(null, new object[] { sarg });
+                Append($"[Bridge] callarg OK {arg} -> {r2}");
+                break;
             case "stop": EditorApplication.isPlaying = false; break;
             default: Append("[BridgeError] unknown command " + cmd); break;
         }

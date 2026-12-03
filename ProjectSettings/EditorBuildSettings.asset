@@ -60,8 +60,11 @@ EditorBuildSettings:
     path: Assets/Scenes/Labs/Lab10_InfoTags.unity
     guid: 09ba569b2b4d9495d8acc999a215e07f
   - enabled: 1
-    path: Assets/Scenes/Labs/Lab11_Network.unity
-    guid: 51ac825ef5afa4dd8931abf285160a8d
+    path: Assets/Scenes/Labs/Lab11_ColorSync.unity
+    guid: 7dff206b7cab1465eaedc232ee05bc0b
+  - enabled: 1
+    path: Assets/Scenes/Labs/Lab11_SharedRoom.unity
+    guid: 1caa73c264a7540e78e6e866b7de174a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 677440409d55945759723a450bb673a1, type: 2}

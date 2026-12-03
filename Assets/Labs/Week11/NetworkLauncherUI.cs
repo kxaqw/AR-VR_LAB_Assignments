@@ -17,6 +17,7 @@ public class NetworkLauncherUI : MonoBehaviour
             string role = nm.IsHost ? "HOST" :
                 nm.IsServer ? "SERVER" : "CLIENT";
             GUILayout.Label("Connected as: " + role);
+            if (Application.isEditor) LabHud.Set("Connected as: " + role + (nm.IsServer ? $"\nConnected clients: {nm.ConnectedClientsIds.Count}" : ""));
             GUILayout.EndArea();
             return;
         }

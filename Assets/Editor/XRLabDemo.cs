@@ -119,6 +119,57 @@ public static class XRLabDemo
         Debug.Log($"W11 status host={nm.IsHost} server={nm.IsServer} clients={(nm.IsServer ? nm.ConnectedClientsIds.Count : -1)} avatars={Object.FindObjectsByType<PlayerAvatarDriver>(FindObjectsSortMode.None).Length}");
     }
 
+    // Week 11 - host walks its avatar (camera) into the crate
+    public static void W11HostWalk()
+    {
+        var cam = Camera.main.transform;
+        var crate = GameObject.Find("PushableCrate").transform;
+        Vector3 start = cam.position;
+        Vector3 target = new Vector3(crate.position.x, cam.position.y, crate.position.z + 0.2f);
+        cam.rotation = Quaternion.LookRotation(new Vector3(target.x - start.x, 0, target.z - start.z));
+        double t0 = EditorApplication.timeSinceStartup;
+        EditorApplication.CallbackFunction step = null;
+        step = () =>
+        {
+            float k = (float)((EditorApplication.timeSinceStartup - t0) / 2.5);
+            if (!EditorApplication.isPlaying || k >= 1f) { EditorApplication.update -= step; Debug.Log($"W11 walk done crate at {crate.position}"); return; }
+            cam.position = Vector3.Lerp(start, target, k);
+        };
+        EditorApplication.update += step;
+    }
+    public static void W11HostView()
+    {
+        var cam = Camera.main.transform;
+        cam.SetPositionAndRotation(new Vector3(-2.6f, 1.9f, -2.2f), Quaternion.Euler(18, 38, 0));
+    }
+
+    public static void RigY(string y)
+    {
+        var ovr = Object.FindAnyObjectByType<OVRCameraRig>();
+        if (ovr) { var p = ovr.transform.position; ovr.transform.position = new Vector3(p.x, float.Parse(y, System.Globalization.CultureInfo.InvariantCulture), p.z); }
+    }
+    public static void W10Walls(string on) => PassthroughDesktopPreview.Instance.SetWalls(on == "1");
+
+    public static void W10SideView()
+    {
+        var rig = Object.FindAnyObjectByType<OVRCameraRig>().transform;
+        var cube = GameObject.Find("OcclusionTestCube").transform;
+        Vector3 c = cube.position; Vector3 toRoom = new Vector3(-c.x, 0, -c.z).normalized;
+        Vector3 side = Vector3.Cross(Vector3.up, toRoom);
+        Vector3 pos = c + toRoom * 1.6f + side * 1.1f; pos.y = 1.6f;
+        rig.position = pos;
+        Vector3 look = c - pos; look.y = 0;
+        rig.rotation = Quaternion.LookRotation(look);
+    }
+
+    public static void W9CombineNow()
+    {
+        StaticBatchingUtility.Combine(GameObject.Find("StaticProps"));
+        StaticBatchingUtility.Combine(GameObject.Find("Table"));
+        var ps = Object.FindAnyObjectByType<PerfSampler>(); if (!ps.label.StartsWith("Baked")) ps.label = "Static batching";
+        Debug.Log("W9 combined");
+    }
+
     // Week 9
     static void W9Cond(bool audio, bool haptics)
     {
